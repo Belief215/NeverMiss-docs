@@ -48,6 +48,7 @@ NeverMiss 所有敏感配置（密码、JWT 密钥、API Key、加密主密钥�
 | `NEVERMISS_REDIS_PORT` | `spring.data.redis.port` | `6379` | Redis 端口 |
 | `NEVERMISS_REDIS_DATABASE` | `spring.data.redis.database` | `0` | Redis DB 索引 |
 | `NEVERMISS_MYBATIS_LOG_IMPL` | `mybatis-plus.configuration.log-impl` | `NoLoggingImpl` | SQL 控制台日志实现；默认关闭防敏感内容进日志 |
+| `MINIO_ENDPOINT` | `minio.endpoint` | `http://localhost:9000`（Compose 为 `http://minio:9000`） | 后端访问 MinIO 并签发文件预签名下载链接的地址。**已知边界**：移动端下载直连该地址且受方案 A 出站护栏约束，容器名 `http://minio:9000` 在手机端不可直连且明文主机名会被拦截（详见 [部署指南 — MinIO 可达性](/guide/deployment#在-app-内配置服务器地址-无需重编-apk)） |
 
 ### 认证、限流与服务间安全
 
@@ -120,8 +121,15 @@ NeverMiss 所有敏感配置（密码、JWT 密钥、API Key、加密主密钥�
 
 | 参数 / 环境变量 | 默认值 | 使用方式 |
 | --- | --- | --- |
-| `NM_API_BASE_URL` | `http://127.0.0.1:8080` | `flutter run/build --dart-define=NM_API_BASE_URL=https://api.example.com` |
+| `NM_API_BASE_URL` | `http://127.0.0.1:8080` | **编译期默认回退地址**（`flutter run/build --dart-define=NM_API_BASE_URL=https://api.example.com`）。安装后可在 App 内（登录页 / 设置页）直接修改并持久化到本机，点击「恢复默认」即回到该值。 |
 | `NEVERMISS_KEYSTORE_PATH` | 无（Release 必填） | Android Release 签名 `.jks` 文件路径（若已配置 `key.properties` 则优先读文件） |
 | `NEVERMISS_KEYSTORE_PASSWORD` | 无（Release 必填） | Keystore 密码 |
 | `NEVERMISS_KEY_ALIAS` | 无（Release 必填） | Key 别名 |
 | `NEVERMISS_KEY_PASSWORD` | 无（Release 必填） | Key 密码 |
+
+::: info App 内服务器地址护栏速查
+- 仅支持根地址 `scheme://host[:port]`，**暂不支持子路径反向代理**（如 `https://example.com/nevermiss`）。
+- 公网部署必须使用有效 `https://`（拒绝公网明文 `http://`，且不提供忽略 TLS 证书错误选项）。
+- 局域网 / Tailscale 明文 `http://` 仅放行 `localhost` 与 `127.0.0.1` / `::1` / RFC1918 / `100.64.0.0/10` / `fc00::/7` 的 **IP 字面量**；`*.local`、`nas.lan`、`minio` 等非 IP 主机名走明文会被直接拒绝。
+- 本机阅读偏好与下载位置偏好按 `origin 哈希 + accountId` 隔离，切换服务器自动清空旧登录态与页面缓存。
+:::

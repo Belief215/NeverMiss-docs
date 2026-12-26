@@ -9,7 +9,7 @@ NeverMiss `v0.1.0` 在设计上遵循 **Fail-closed（默认关闭 / 缺关键�
 
 ---
 
-## v0.1.0 已落地的六道默认安全防线
+## v0.1.0 已落地的七道默认安全防线
 
 | 安全领域 | 默认保护机制 | 通俗解释 |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ NeverMiss `v0.1.0` 在设计上遵循 **Fail-closed（默认关闭 / 缺关键�
 | **敏感日志收敛** | MyBatis-Plus 控制台 SQL 日志默认关闭（`NoLoggingImpl`）；密钥字段排除出 `toString` | 聊天正文、手机号、Webhook 密钥不会悄悄印进容器日志里。 |
 | **攻击面默认收紧** | 遗留无鉴权 `/ws/**`、`/group/**` 已关闭；Swagger 生产默认关闭；Actuator 仅公开 `health`/`info`；CORS 禁止通配符 `*` | 没用到或仅限开发的调试入口默认全部上锁。 |
 | **Android 正式签名护栏** | 禁止 Release 构建回退 debug 签名，缺少外部 keystore 直接报错中止 | 避免一时疏忽把调试签名的安装包分发出去。 |
+| **移动端全出站明文护栏（方案 A）** | App 内支持改服务器地址，Android `network_security_config` 在 OS 层放行明文以兼容私网/Tailscale CIDR（iOS 仅启 `NSAllowsLocalNetworking` 禁用 `NSAllowsArbitraryLoads`），全出站链路（API / SSE / 下载 / 探活）统一经 `ServerUrlValidator` 强拦截并禁 3xx 重定向、不忽略证书错误 | 公网必须走有效 HTTPS；局域网/Tailscale 明文只认私网 IP 字面量（`*.local`/`nas.lan`/`minio` 等主机名明文不放行）；切服先清旧 JWT 与缓存再保存新地址。 |
 
 ---
 
@@ -28,7 +29,9 @@ NeverMiss `v0.1.0` 在设计上遵循 **Fail-closed（默认关闭 / 缺关键�
 
 1. **无公网自助账号体系**：不包含手机号注册、短信 OTP 验证码、邮箱验证与自助找回密码。自托管账号与密码哈希由管理员直接在数据库维护。
 2. **Webhook 暂不支持附件**：`POST /webhooks/inbound/{sourceKey}` 当前只接收 `text` 文本消息，传入 `image` / `file` / `folder` 会返回 `HTTP 400`。
-3. **高并发专项优化延后至 V1.1**：例如热点列表批量聚合查询、Redis Stream 长期未确认消息（PEL）巡检回收、AI HTTP 连接池复用等优化项计划在 V1.1 推进。
+3. **移动端不支持子路径反代与非 IP 局域网明文**：App 仅接受根地址 `scheme://host[:port]`；局域网/Tailscale 走明文 `http://` 必须填私网 IP 字面量（`*.local`/`nas.lan`/`minio` 等主机名明文不放行），公网必须使用有效 `https://`。
+4. **MinIO 文件下载需对手机可达**：配好 App 服务器地址只覆盖 API 与 AI 对话，文件下载直连 `MINIO_ENDPOINT` 签发的预签名地址且同样受方案 A 出站护栏限制（Compose 默认 `http://minio:9000` 不可直连）。后端文件流代理规划在 V1.1。
+5. **高并发专项优化延后至 V1.1**：例如热点列表批量聚合查询、Redis Stream 长期未确认消息（PEL）巡检回收、AI HTTP 连接池复用等优化项计划在 V1.1 推进。
 
 ---
 
