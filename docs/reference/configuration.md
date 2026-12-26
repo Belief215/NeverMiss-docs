@@ -103,17 +103,24 @@ NeverMiss 所有敏感配置（密码、JWT 密钥、API Key、加密主密钥�
 | --- | --- | --- |
 | `DEEPSEEK_API_KEY` | 留空（**调用模型必填**） | OpenAI 兼容模型 API Key；留空时 `/healthz` 可启动，调用模型返回 HTTP `503` |
 | `DEEPSEEK_BASE_URL` | `https://api.deepseek.com` | OpenAI 兼容接口地址，可替换为其他兼容服务商 |
-| `DEEPSEEK_CHAT_MODEL` | `deepseek-v4-flash` | 使用的模型名称 |
+| `DEEPSEEK_CHAT_MODEL` | `deepseek-chat` | 默认模型名称（DeepSeek 官方可选 `deepseek-chat` / `deepseek-reasoner`） |
+| `DEEPSEEK_EXTRACTION_MODEL` | 留空（回退默认模型） | 群聊提炼专用模型覆盖（推荐非思考模型，快且稳） |
+| `DEEPSEEK_SUMMARY_MODEL` | 留空（回退默认模型） | 每日简报专用模型覆盖 |
+| `DEEPSEEK_ASSISTANT_MODEL` | 留空（回退默认模型） | 智能助理专用模型覆盖（需要思考链时可单独配 `deepseek-reasoner`） |
 | `DEEPSEEK_TIMEOUT_SECONDS` | `60` | 单次大模型请求超时（秒） |
+| `DEEPSEEK_MAX_RETRIES` | `2` | 非流式上游瞬态错误（429/5xx）重试次数 |
 | `SERVICE_INTERNAL_TOKEN` | 留空（**必填**） | 与 Java 后端一致的双向共享令牌；留空时除 `/healthz` 外全部返回 `401` |
 | `BACKEND_API_URL` | `http://127.0.0.1:8080` | AI 助理只读工具回查后端的地址（Compose 中自动设为 `http://backend:8080`） |
 | `ASSISTANT_TOOL_TIMEOUT_SECONDS` | `10` | 助理调用后端只读工具的超时时间（秒） |
-| `AI_AGENT_MAX_CONCURRENCY` | `4` | AI 执行器最大并发数 |
+| `AI_AGENT_MAX_CONCURRENCY` | `4` | 群聊提炼与每日简报最大并发数 |
+| `AI_ASSISTANT_MAX_CONCURRENCY` | `8` | 智能助理对话最大并发数 |
+| `AI_ASSISTANT_MAX_DURATION_SECONDS` | `120` | 智能助理单次对话最大总耗时（秒） |
 | `AI_AGENT_MAX_MESSAGES` | `200` | 单批次最多分析的群消息条数 |
 | `AI_AGENT_MAX_HISTORY_TASKS` | `30` | 单批次带入的历史任务参考条数上限 |
 | `AI_AGENT_MAX_INPUT_CHARS` | `120000` | 单批次输入文本字符数上限 |
 | `AI_AGENT_MAX_OUTPUT_ITEMS` | `50` | 单批次最多输出的任务条目数 |
-| `AI_AGENT_MAX_TURNS` | `1` | 单批次受控提炼轮次上限 |
+| `AI_AGENT_MAX_TURNS` | `2` | 单批次受控提炼轮次上限（含至多 1 次校验失败自修复） |
+| `AI_ENABLE_DOCS` | `false` | 是否开启 FastAPI `/docs` 与 `/openapi.json`（生产默认关闭） |
 
 ---
 
