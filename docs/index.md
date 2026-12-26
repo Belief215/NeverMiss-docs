@@ -54,9 +54,13 @@ features:
 
 <div class="nm-showcase">
   <div class="nm-showcase-title">移动端工作台一览</div>
-  <div class="nm-showcase-sub">以下界面均使用合成演示数据渲染，不包含任何真实个人或企业聊天内容。</div>
+  <div class="nm-showcase-sub">以下 6 组共 18 屏真机界面均使用合成演示数据渲染，覆盖全部主页面、核心子抽屉、App 内服务器配置与深色模式，不包含任何真实个人或企业聊天内容。</div>
   <div class="nm-showcase-grid">
     <img src="/screenshots/workbench-overview.png" alt="NeverMiss 核心工作台界面预览：首页、AI 洞察、群聊管理" loading="lazy" />
-    <img src="/screenshots/assistant-history-login.png" alt="NeverMiss 助理、历史回溯与密码登录界面预览" loading="lazy" />
+    <img src="/screenshots/workbench-subpages.png" alt="NeverMiss 工作台子页面预览：日程时间线、文件下载详情、洞察场景还原" loading="lazy" />
+    <img src="/screenshots/history-workflow.png" alt="NeverMiss 历史回溯预览：找内容、看回顾与记录详情" loading="lazy" />
+    <img src="/screenshots/assistant-workflow.png" alt="NeverMiss 专属 AI 助理预览：流式对话、任务来源溯源与参考文件选择器" loading="lazy" />
+    <img src="/screenshots/settings-and-server.png" alt="NeverMiss 设置中心与 App 内服务器地址配置预览" loading="lazy" />
+    <img src="/screenshots/dark-mode-and-login.png" alt="NeverMiss 深色模式与自托管密码登录预览" loading="lazy" />
   </div>
 </div>
