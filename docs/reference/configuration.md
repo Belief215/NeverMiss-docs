@@ -48,7 +48,7 @@ NeverMiss 所有敏感配置（密码、JWT 密钥、API Key、加密主密钥�
 | `NEVERMISS_REDIS_PORT` | `spring.data.redis.port` | `6379` | Redis 端口 |
 | `NEVERMISS_REDIS_DATABASE` | `spring.data.redis.database` | `0` | Redis DB 索引 |
 | `NEVERMISS_MYBATIS_LOG_IMPL` | `mybatis-plus.configuration.log-impl` | `NoLoggingImpl` | SQL 控制台日志实现；默认关闭防敏感内容进日志 |
-| `MINIO_ENDPOINT` | `minio.endpoint` | `http://localhost:9000`（Compose 为 `http://minio:9000`） | 后端访问 MinIO 并签发文件预签名下载链接的地址。**已知边界**：移动端下载直连该地址且受方案 A 出站护栏约束，容器名 `http://minio:9000` 在手机端不可直连且明文主机名会被拦截（详见 [部署指南 — MinIO 可达性](/guide/deployment#在-app-内配置服务器地址-无需重编-apk)） |
+| `MINIO_ENDPOINT` | `minio.endpoint` | `http://localhost:9000`（Compose 为 `http://minio:9000`） | 后端访问 MinIO 并签发文件预签名下载链接的地址。**已知边界**：移动端下载直连该地址且受出站安全护栏约束，容器名 `http://minio:9000` 在手机端不可直连且明文主机名会被拦截（详见 [部署指南 — MinIO 可达性](/guide/deployment#在-app-内配置服务器地址-无需重编-apk)） |
 
 ### 认证、限流与服务间安全
 
